@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Acción de Reporte (Aparece en el menú Imprimir de la Sesión) -->
+    <record id="action_report_academia_sesion" model="ir.actions.report">
+        <field name="name">Lista de Asistencia</field>
+        <field name="model">academia.sesion</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">academia_curso.report_sesion_template</field>
+        <field name="report_file">academia_curso.report_sesion_template</field>
+        <field name="print_report_name">'Asistencia - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_academia_sesion"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- 2. Plantilla QWeb (El diseño HTML/Bootstrap del PDF) -->
+    <template id="report_sesion_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center mb-4">Lista de Asistencia de Sesión</h2>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <strong>Sesión:</strong> <span t-field="o.name"/><br/>
+                                <strong>Curso:</strong> <span t-field="o.curso_id.name"/><br/>
+                                <strong>Instructor:</strong> <span t-field="o.instructor_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Fecha de Inicio:</strong> <span t-field="o.fecha_inicio"/><br/>
+                                <strong>Duración (días):</strong> <span t-field="o.duracion"/><br/>
+                                <strong>Ocupación:</strong> <span t-out="round(o.porcentaje_ocupacion, 1)"/>%
+                                <!-- <strong>Ocupación:</strong> <span t-esc="'%.1f' % o.porcentaje_ocupacion"/>% -->                                
+                            </div>
+                        </div>
+
+                        <table class="table table-sm table-bordered mt-3">
+                            <thead>
+                                <tr class="bg-light">
+                                    <th>#</th>
+                                    <th>Nombre del Alumno</th>
+                                    <th>Correo Electrónico</th>
+                                    <th style="width: 25%;">Firma</th>
+                                </tr>
+                            </thead>
+                            
+                            <tbody>
+                                <tr t-foreach="o.alumno_ids" t-as="alumno">
+                                    <td><span t-out="alumno_index + 1"/></td>
+                                    <td><span t-field="alumno.name"/></td>
+                                    <td><span t-field="alumno.email"/></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

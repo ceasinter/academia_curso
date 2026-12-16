@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_academia" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.academia</field>
+        <field name="model">res.partner</field>
+        <!-- ID externo de la vista formulario original de Contactos en Odoo -->
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Buscamos el notebook (las pestañas de abajo) e insertamos una nueva al final -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Academia" name="academia_page">
+                    <group>
+                        <field name="es_instructor"/>
+                    </group>
+                    <field name="sesion_instructor_ids" readonly="1" invisible="not es_instructor">
+                        <list>
+                            <field name="name"/>
+                            <field name="curso_id"/>
+                            <field name="fecha_inicio"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

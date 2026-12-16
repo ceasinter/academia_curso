@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Vista Lista de Sesiones -->
+    <record id="view_academia_sesion_list" model="ir.ui.view">
+        <field name="name">academia.sesion.list</field>
+        <field name="model">academia.sesion</field>
+        <field name="arch" type="xml">
+            <list string="Sesiones">
+                <field name="name"/>
+                <field name="curso_id"/>
+                <field name="instructor_id"/>
+                <field name="fecha_inicio"/>
+                <field name="asientos"/>
+                <field name="porcentaje_ocupacion" widget="badge_ocupacion"/>
+                <!-- <field name="porcentaje_ocupacion" widget="progressbar"/> -->
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Vista Formulario de Sesiones -->
+    <record id="view_academia_sesion_form" model="ir.ui.view">
+        <field name="name">academia.sesion.form</field>
+        <field name="model">academia.sesion</field>
+        <field name="arch" type="xml">
+            <form string="Sesión">
+                <header>
+                    <button name="action_confirmar" string="Confirmar Sesión" type="object" class="oe_highlight" invisible="state != 'borrador'"/>
+                    <button name="action_finalizar" string="Finalizar Sesión" type="object" class="oe_highlight" invisible="state != 'confirmada'"/>
+                    <button name="action_cancelar" string="Cancelar" type="object" invisible="state in ('finalizada', 'cancelada')"/>
+                    <button name="action_borrador" string="Volver a Borrador" type="object" invisible="state == 'borrador'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="borrador,confirmada,finalizada"/>
+                    <!-- BOTÓN NUEVO PARA ABRIR EL WIZARD DE INSCRIPCIÓN DE ALUMNOS -->
+                    <button name="%(action_inscripcion_wizard)d" string="Inscribir Alumnos" type="action" class="btn-secondary" invisible="state == 'finalizada'"/> 
+                    <button name="action_generar_cotizaciones" 
+                            string="Generar Cotizaciones" 
+                            type="object" 
+                            class="btn-primary" 
+                            invisible="state != 'confirmada'"/>                   
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_ver_cotizaciones"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-usd"
+                                invisible="sale_order_count == 0">
+                            <field name="sale_order_count" widget="statinfo" string="Cotizaciones"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ej. Cohorte Marzo 2026"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Información General">
+                            <field name="curso_id"/>
+                            <field name="instructor_id"/>
+                        </group>
+                        <group string="Planificación">
+                            <field name="fecha_inicio"/>
+                            <field name="duracion"/>
+                            <field name="asientos"/>
+                            <field name="porcentaje_ocupacion" widget="badge_ocupacion"/>
+                            <!-- <field name="porcentaje_ocupacion" widget="progressbar"/> -->
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Alumnos Inscritos">
+                            <field name="alumno_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Acción de Ventana para Sesiones -->
+    <record id="action_academia_sesion" model="ir.actions.act_window">
+        <field name="name">Sesiones</field>
+        <field name="res_model">academia.sesion</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 4. Menú de Sesiones (cuelga del menú raíz que creaste en curso_views.xml) -->
+    <menuitem id="menu_academia_sesiones" 
+              name="Sesiones" 
+              parent="menu_academia_root" 
+              action="action_academia_sesion" 
+              sequence="20"/>
+</odoo>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Vista Lista (Tree / List) -->
+    <record id="view_academia_curso_list" model="ir.ui.view">
+        <field name="name">academia.curso.list</field>
+        <field name="model">academia.curso</field>
+        <field name="arch" type="xml">
+            <list string="Cursos">
+                <field name="name"/>
+                <field name="nivel"/>
+                <field name="precio"/>
+                <field name="activo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Vista Formulario (Form) -->
+    <record id="view_academia_curso_form" model="ir.ui.view">
+        <field name="name">academia.curso.form</field>
+        <field name="model">academia.curso</field>
+        <field name="arch" type="xml">
+            <form string="Curso">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Ej. Programación en Odoo 19"/>
+                            <field name="product_id"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nivel"/>
+                            <field name="precio"/>
+                        </group>
+                        <group>
+                            <field name="activo"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Descripción">
+                            <field name="descripcion" placeholder="Escribe aquí el temario del curso..."/>
+                        </page>
+
+                        <page string="Sesiones">
+                            <field name="sesion_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="instructor_id"/>
+                                    <field name="fecha_inicio"/>
+                                    <field name="asientos"/>
+                                    <field name="porcentaje_ocupacion" widget="progressbar"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Acción de Ventana (Conecta el menú con las vistas) -->
+    <record id="action_academia_curso" model="ir.actions.act_window">
+        <field name="name">Cursos</field>
+        <field name="res_model">academia.curso</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- 4. Menús en la interfaz -->
+    <menuitem id="menu_academia_root" name="Academia" sequence="10"/>
+    <menuitem id="menu_academia_cursos" name="Cursos" parent="menu_academia_root" action="action_academia_curso" sequence="10"/>
+</odoo>
