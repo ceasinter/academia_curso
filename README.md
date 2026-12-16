@@ -1,14 +1,16 @@
-# Gestión de Academia de Cursos - Odoo 19
+# Gestión de Academia de Cursos - Odoo 19 (`academia_curso`)
 
-Módulo personalizado desarrollado para **Odoo 19** como proyecto integral de consultoría técnica.
+Módulo personalizado desarrollado para **Odoo 19 (`saas~19.1`)** que cubre el ciclo operativo y comercial de una institución educativa: planificación académica, control de cupos, asistencia, frontend reactivo en OWL e integración directa con Ventas.
 
-## Funcionalidades Principales
-* **Gestión de Cursos y Sesiones:** Modelos relacionales (`Many2one`, `One2many`, `Many2many`) y cálculo dinámico de ocupación con barra de progreso.
-* **Reglas de Negocio (`@api.constrains`):** Bloqueo automático si el instructor intenta inscribirse como alumno o si se excede la capacidad máxima de asientos.
-* **Herencia de Contactos (`res.partner`):** Extensión mediante `_inherit` y vistas `xpath` para identificar instructores y filtrar asignaciones mediante `domain`.
-* **Flujo de Estados y Wizards:** Máquina de estados (`Borrador` -> `Confirmada` -> `Finalizada`) y asistente transitorio (`TransientModel`) para inscripción masiva de alumnos.
-* **Reportes PDF QWeb:** Generación de lista de asistencia imprimible con formato corporativo.
-* **API REST & Automatización:** Endpoint público JSON (`/api/academia/cursos`) y tarea programada (`ir.cron`) para cierre automático de sesiones vencidas.
+## Arquitectura y Funcionalidades Técnicas
 
-
-# academia_curso
+* **Modelado ORM y Relaciones:** Modelos `academia.curso` y `academia.sesion` vinculados mediante relaciones `Many2one`, `One2many` y `Many2many` con `res.partner` y `product.product`.
+* **Integración con Ventas (`sale_management`):**
+  * Extensión de `sale.order` mediante `_inherit` para vincular presupuestos con sesiones académicas.
+  * Generación masiva y sin duplicados de cotizaciones por alumno inscrito utilizando creación en lote (`create(vals_list)`) y `Command.create()` para las líneas de pedido.
+  * **Smart Button (`oe_button_box`):** Contador dinámico en la ficha de sesión para acceder directamente a las órdenes de venta asociadas.
+* **Lógica de Negocio y Seguridad:** Cálculo automático de ocupación (`@api.depends`), validaciones de integridad (`@api.constrains`), flujo de estados (`Borrador` -> `Confirmada` -> `Finalizada` / `Cancelada`) y control de acceso mediante `ir.model.access.csv`.
+* **Herencia de Vistas:** Extensión de formularios y búsquedas de contactos (`res.partner`) utilizando `XPath` y dominios dinámicos (`domain`).
+* **Wizards (`TransientModel`):** Asistente modal (`target="new"`) para inscripción masiva de alumnos mediante operaciones de conjunto en el ORM.
+* **Frontend Reactivo (OWL):** Widget personalizado `badge_ocupacion` desarrollado en JavaScript ES6 y XML que actualiza dinámicamente el color de la insignia según el porcentaje de ocupación.
+* **Reportes, API y Automatización:** Hojas de asistencia en PDF con QWeb, endpoint JSON y tareas programadas (`ir.cron`) para cierre automático de sesiones vencidas.
