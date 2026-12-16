@@ -1,4 +1,4 @@
-# Gestión de Academia de Cursos - Odoo 19 (`academia_curso`)
+# Gestión de Academia de Cursos - Odoo 19 (Prácticas de Programación de Módulos en Odoo 19)
 
 Módulo personalizado desarrollado para **Odoo 19** que cubre el ciclo operativo y comercial de una institución educativa: planificación académica, control de cupos, asistencia, frontend reactivo en OWL e integración directa con Ventas.
 
