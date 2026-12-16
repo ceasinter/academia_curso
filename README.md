@@ -14,3 +14,35 @@ Módulo personalizado desarrollado para **Odoo 19** que cubre el ciclo operativo
 * **Wizards (`TransientModel`):** Asistente modal (`target="new"`) para inscripción masiva de alumnos mediante operaciones de conjunto en el ORM.
 * **Frontend Reactivo (OWL):** Widget personalizado `badge_ocupacion` desarrollado en JavaScript ES6 y XML que actualiza dinámicamente el color de la insignia según el porcentaje de ocupación.
 * **Reportes, API y Automatización:** Hojas de asistencia en PDF con QWeb, endpoint JSON y tareas programadas (`ir.cron`) para cierre automático de sesiones vencidas.
+
+## Capturas de Pantalla
+
+### Crear Nuevo Curso
+![Crear Curso](images/nuevo_curso.png)
+
+### Ficha de Sesión (Widget OWL y Smart Button de Ventas)
+![Lista de Sesiones](images/lista_sesiones.png)
+
+## Generación de Cotización
+![Generación de Cotización](images/generar_cotizacion.png)
+
+### Generación de Factura
+![Generación de Factura](images/generar_factura.png)
+
+### Lista de Sesiones con Ocupación Dinámica
+![Lista de Sesiones](images/lista_sesiones.png)
+
+### Consulta de Sesión
+![Consulta de Sesión](images/consulta_sesion.png)
+
+### Factura Confirmada
+![Factura Confirmada](images/factura_confirmada.png)
+
+### Reporte PDF de Factura  (QWeb)
+![Reporte PDF - Factura](images/factura_impresa.png)
+
+### Error (Instructor no Puede ser Alumno)
+![Error - Intructor](images/error_instructor.png)
+
+### Error de Validación Asientos Llenos
+![Error Asientos Llenos](images/validacion.png)
