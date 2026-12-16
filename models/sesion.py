@@ -97,7 +97,7 @@ class AcademiaSesion(models.Model):
                 raise ValidationError(
                     f"No hay suficientes asientos disponibles.\n"
                     f"Capacidad Máxima.: {record.asientos} Asientos\n"
-                    f"Alumnos Inscritos.: {len(record.alumno_ids)} Alumnos."
+                    f"Alumnos en Lista.: {len(record.alumno_ids)} Alumnos."
                 )
 
     @api.model
